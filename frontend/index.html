@@ -1,0 +1,981 @@
+<!-- Booking Form (Rider) -->
+            <div id="bookingForm" class="hidden">
+                <h2 style="text-align: center; margin-bottom: 30px;">Book Your Ride</h2>
+                <form>
+                    <div class="form-group">
+                        <label>Pickup Location</label>
+                        <input type="text" name="pickupLocation" placeholder="Enter pickup address" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Drop Location</label>
+                        <input type="text" name="dropLocation" placeholder="Enter destination address" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Travel Date</label>
+                        <input type="date" name="travelDate" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Travel Time</label>
+                        <input type="time" name="travelTime" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Number of Passengers</label>
+                        <select name="passengers" required>
+                            <option value="">Select passengers</option>
+                            <option value="1">1 Passenger</option>
+                            <option value="2">2 Passengers</option>
+                            <option value="3">3 Passengers</option>
+                            <option value="4">4 Passengers</option>
+                            <option value="5">5+ Passengers</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Preferred Vehicle Type</label>
+                        <select name="vehiclePreference">
+                            <option value="">Any Available</option>
+                            <option value="economy">Economy Car</option>
+                            <option value="premium">Premium SUV</option>
+                            <option value="luxury">Luxury Vehicle</option>
+                            <option value="tempo">Tempo Traveler</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Special Requirements</label>
+                        <textarea name="specialRequirements" placeholder="Any special requests or requirements..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">Search Available Rides</button>
+                </form>
+                <div class="form-switch">
+                    <p><a href="#" onclick="showLoginForm()">← Back to Login</a></p>
+                </div>
+            </div><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INTERTRAVELS - Your Inter-City Travel Partner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #FFD93D 0%, #FF6B35 50%, #4ECDC4 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #2C3E50;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M 60 0 L 0 0 0 60" fill="none" stroke="%23ffffff" stroke-width="1" opacity="0.1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+            z-index: 1;
+        }
+
+        .hero-content {
+            z-index: 3;
+            max-width: 900px;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            color: #2C3E50;
+            letter-spacing: -2px;
+        }
+
+        .tagline {
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            color: #34495E;
+            font-weight: 300;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.4;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 40px;
+            background: linear-gradient(45deg, #2C3E50, #34495E);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(44, 62, 80, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(44, 62, 80, 0.4);
+            background: linear-gradient(45deg, #34495E, #2C3E50);
+        }
+
+        /* Hero Cars */
+        .hero-cars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .car-element {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.15;
+            animation: gentleFloat 8s ease-in-out infinite;
+        }
+
+        .car-element:nth-child(1) {
+            top: 15%;
+            left: 8%;
+            animation-delay: 0s;
+            transform: rotate(-15deg);
+        }
+
+        .car-element:nth-child(2) {
+            top: 25%;
+            right: 10%;
+            animation-delay: 3s;
+            transform: rotate(15deg);
+        }
+
+        .car-element:nth-child(3) {
+            bottom: 20%;
+            left: 12%;
+            animation-delay: 6s;
+            transform: rotate(-10deg);
+        }
+
+        .car-element:nth-child(4) {
+            bottom: 30%;
+            right: 15%;
+            animation-delay: 4s;
+            transform: rotate(20deg);
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { 
+                transform: translateY(0px) rotate(var(--rotation, 0deg)); 
+                opacity: 0.1;
+            }
+            50% { 
+                transform: translateY(-15px) rotate(var(--rotation, 0deg)); 
+                opacity: 0.2;
+            }
+        }
+
+        /* Service highlights on hero */
+        .hero-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+            max-width: 800px;
+        }
+
+        .hero-feature {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .hero-feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .hero-feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .hero-feature h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: #2C3E50;
+            font-weight: 600;
+        }
+
+        .hero-feature p {
+            font-size: 0.9rem;
+            color: #7F8C8D;
+            margin: 0;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .nav-logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b6b;
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #333;
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about {
+            background: linear-gradient(135deg, #f8f9fa, #ffffff);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .service-card h3 {
+            color: #2C3E50;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .service-card p {
+            color: #7F8C8D;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+            color: white;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .contact-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .contact-item i {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        /* Auth Section */
+        .auth-section {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            height: 100px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+            position: relative;
+            pointer-events: auto;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .form-switch {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .form-switch a {
+            color: #ffe66d;
+            text-decoration: none;
+        }
+
+        /* Hidden sections */
+        .hidden {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                height: 80vh;
+            }
+            
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .tagline {
+                font-size: 1.2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+
+        .floating-cars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .car {
+            position: absolute;
+            font-size: 2rem;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .car:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+        .car:nth-child(2) { top: 60%; right: 15%; animation-delay: 2s; }
+        .car:nth-child(3) { bottom: 30%; left: 20%; animation-delay: 4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">INTERTRAVELS</div>
+            <ul class="nav-links">
+                <li><a href="#home" onclick="showSection('home')">Home</a></li>
+                <li><a href="#about" onclick="showSection('about')">About</a></li>
+                <li><a href="#contact" onclick="showSection('contact')">Contact</a></li>
+                <li><a href="#auth" onclick="showSection('auth')">Login/Register</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="hero">
+        <div class="hero-cars">
+            <div class="car-element" style="--rotation: -15deg;">🚗</div>
+            <div class="car-element" style="--rotation: 15deg;">🚙</div>
+            <div class="car-element" style="--rotation: -10deg;">🚐</div>
+            <div class="car-element" style="--rotation: 20deg;">🚕</div>
+        </div>
+        <div class="hero-content">
+            <h1 class="logo">INTERTRAVELS</h1>
+            <p class="tagline">Safe, Reliable & Comfortable Inter-City Travel Solutions</p>
+            <a href="#about" class="cta-button" onclick="showSection('about')">Explore Services</a>
+            
+            <div class="hero-features">
+                <div class="hero-feature">
+                    <span class="hero-feature-icon">🛡️</span>
+                    <h3>100% Safe</h3>
+                    <p>Verified drivers & vehicles</p>
+                </div>
+                <div class="hero-feature">
+                    <span class="hero-feature-icon">⚡</span>
+                    <h3>Quick Booking</h3>
+                    <p>Book in under 2 minutes</p>
+                </div>
+                <div class="hero-feature">
+                    <span class="hero-feature-icon">💰</span>
+                    <h3>Best Rates</h3>
+                    <p>Transparent pricing</p>
+                </div>
+                <div class="hero-feature">
+                    <span class="hero-feature-icon">📱</span>
+                    <h3>24/7 Support</h3>
+                    <p>Always here to help</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about hidden">
+        <h2>Our Services</h2>
+        <p style="text-align: center; font-size: 1.2rem; color: #666; max-width: 800px; margin: 0 auto;">
+            INTERTRAVELS connects you with verified drivers for safe, comfortable, and reliable inter-city travel. 
+            Experience premium transportation with our diverse fleet and professional service.
+        </p>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🚗</div>
+                <h3>Economy Cars</h3>
+                <p>Budget-friendly options for comfortable travel with verified drivers and well-maintained vehicles.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🚙</div>
+                <h3>Premium SUVs</h3>
+                <p>Spacious luxury vehicles for family trips and group travel with enhanced comfort features.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🚐</div>
+                <h3>Tempo Travelers</h3>
+                <p>Large capacity vehicles perfect for group outings, corporate travel, and special events.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🛡️</div>
+                <h3>Safety First</h3>
+                <p>All drivers undergo thorough background checks and vehicle inspections for your security.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📱</div>
+                <h3>Easy Booking</h3>
+                <p>Simple online platform to book rides, track your journey, and manage your travel preferences.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💰</div>
+                <h3>Transparent Pricing</h3>
+                <p>No hidden charges, upfront pricing, and multiple payment options for your convenience.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact hidden">
+        <h2>Contact Us</h2>
+        <div class="contact-info">
+            <div class="contact-item">
+                <i>📞</i>
+                <h3>Phone</h3>
+                <p>+91 9876543210</p>
+                <p>24/7 Customer Support</p>
+            </div>
+            <div class="contact-item">
+                <i>📧</i>
+                <h3>Email</h3>
+                <p>info@intertravels.com</p>
+                <p>support@intertravels.com</p>
+            </div>
+            <div class="contact-item">
+                <i>📍</i>
+                <h3>Address</h3>
+                <p>123 Travel Hub Street</p>
+                <p>New Delhi, India - 110001</p>
+            </div>
+            <div class="contact-item">
+                <i>🕒</i>
+                <h3>Business Hours</h3>
+                <p>24/7 Online Booking</p>
+                <p>Office: 9 AM - 6 PM</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Auth Section -->
+    <section id="auth" class="auth-section hidden">
+        <div class="auth-container">
+            <!-- Login Form -->
+            <div id="loginForm">
+                <h2 style="text-align: center; margin-bottom: 30px;">Welcome Back</h2>
+                <form>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" required>
+                    </div>
+                    <button type="submit" class="btn">Login</button>
+                </form>
+                <div class="form-switch">
+                    <p>Don't have an account? <a href="#" onclick="showRegisterForm()">Register here</a></p>
+                </div>
+            </div>
+
+            <!-- Register Form -->
+            <div id="registerForm" class="hidden">
+                <h2 style="text-align: center; margin-bottom: 30px;">Join INTERTRAVELS</h2>
+                <form enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label>Register As</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="rider" name="userType" value="rider" onchange="toggleUserType()" checked>
+                                <label for="rider">Rider</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="driver" name="userType" value="driver" onchange="toggleUserType()">
+                                <label for="driver">Driver</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="fullName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" name="phone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" name="password" required>
+                    </div>
+
+                    <!-- Driver Specific Fields -->
+                    <div id="driverFields" class="hidden">
+                        <div class="form-group">
+                            <label>Driver License Number</label>
+                            <input type="text" name="licenseNumber">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Aadhar Card Number</label>
+                            <input type="text" name="aadharNumber">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Vehicle Registration Number</label>
+                            <input type="text" name="vehicleRegistration">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Police Verification Certificate</label>
+                            <input type="file" name="policeVerification" accept=".pdf,.jpg,.jpeg,.png">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Vehicle Type</label>
+                            <select name="vehicleType">
+                                <option value="">Select Vehicle Type</option>
+                                <option value="sedan">Sedan (4 Seater)</option>
+                                <option value="suv">SUV (6-7 Seater)</option>
+                                <option value="hatchback">Hatchback (4 Seater)</option>
+                                <option value="tempo">Tempo Traveler (12+ Seater)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Vehicle Insurance</label>
+                            <input type="file" name="vehicleInsurance" accept=".pdf,.jpg,.jpeg,.png">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Available Hours</label>
+                            <select name="availability">
+                                <option value="">Select Availability</option>
+                                <option value="fulltime">Full Time (24/7)</option>
+                                <option value="morning">Morning (6 AM - 2 PM)</option>
+                                <option value="evening">Evening (2 PM - 10 PM)</option>
+                                <option value="night">Night (10 PM - 6 AM)</option>
+                                <option value="weekend">Weekends Only</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Rider Specific Fields -->
+                    <div id="riderFields">
+                        <div class="form-group">
+                            <label>Emergency Contact Name</label>
+                            <input type="text" name="emergencyContactName">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Emergency Contact Number</label>
+                            <input type="tel" name="emergencyContactNumber">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn">Create Account</button>
+                </form>
+                <div class="form-switch">
+                    <p>Already have an account? <a href="#" onclick="showLoginForm()">Login here</a></p>
+                </div>
+            </div>
+
+            <!-- Booking Form (Rider) -->
+            <div id="bookingForm" class="hidden">
+                <h2 style="text-align: center; margin-bottom: 30px;">Book Your Ride</h2>
+                <form>
+                    <div class="form-group">
+                        <label>Pickup Location</label>
+                        <input type="text" placeholder="Enter pickup address" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Drop Location</label>
+                        <input type="text" placeholder="Enter destination address" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Travel Date</label>
+                        <input type="date" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Travel Time</label>
+                        <input type="time" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Number of Passengers</label>
+                        <select required>
+                            <option value="">Select passengers</option>
+                            <option value="1">1 Passenger</option>
+                            <option value="2">2 Passengers</option>
+                            <option value="3">3 Passengers</option>
+                            <option value="4">4 Passengers</option>
+                            <option value="5">5+ Passengers</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Preferred Vehicle Type</label>
+                        <select required>
+                            <option value="">Any Available</option>
+                            <option value="economy">Economy Car</option>
+                            <option value="premium">Premium SUV</option>
+                            <option value="luxury">Luxury Vehicle</option>
+                            <option value="tempo">Tempo Traveler</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Special Requirements</label>
+                        <textarea placeholder="Any special requests or requirements..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">Search Available Rides</button>
+                </form>
+                <div class="form-switch">
+                    <p><a href="#" onclick="showLoginForm()">← Back to Login</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function showSection(sectionName) {
+            // Hide all sections
+            const sections = ['home', 'about', 'contact', 'auth'];
+            sections.forEach(section => {
+                const element = document.getElementById(section);
+                if (element) {
+                    if (section === sectionName) {
+                        element.classList.remove('hidden');
+                    } else {
+                        element.classList.add('hidden');
+                    }
+                }
+            });
+        }
+
+        function showRegisterForm() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('registerForm').classList.remove('hidden');
+            document.getElementById('bookingForm').classList.add('hidden');
+        }
+
+        function showLoginForm() {
+            document.getElementById('loginForm').classList.remove('hidden');
+            document.getElementById('registerForm').classList.add('hidden');
+            document.getElementById('bookingForm').classList.add('hidden');
+        }
+
+        function showBookingForm() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('registerForm').classList.add('hidden');
+            document.getElementById('bookingForm').classList.remove('hidden');
+        }
+
+        function toggleUserType() {
+            const userType = document.querySelector('input[name="userType"]:checked').value;
+            const driverFields = document.getElementById('driverFields');
+            const riderFields = document.getElementById('riderFields');
+            
+            if (userType === 'driver') {
+                driverFields.classList.remove('hidden');
+                riderFields.classList.add('hidden');
+            } else {
+                driverFields.classList.add('hidden');
+                riderFields.classList.remove('hidden');
+            }
+        }
+
+        // Initialize navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+
+        // Form submissions (placeholder functionality)
+        document.addEventListener('DOMContentLoaded', function() {
+            // Login form
+            // Update the register form handler
+const registerForm = document.querySelector('#registerForm form');
+if (registerForm) {
+    registerForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData(this);
+        
+        try {
+            const response = await fetch('/api/auth/register', {
+                method: 'POST',
+                body: formData
+            });
+            
+            const data = await response.json();
+            
+            if (response.ok) {
+                alert('Registration successful! You can now login.');
+                showLoginForm();
+            } else {
+                alert('Registration failed: ' + data.error);
+            }
+        } catch (error) {
+            alert('Registration failed: ' + error.message);
+        }
+    });
+}
+
+// Update the login form handler
+const loginForm = document.querySelector('#loginForm form');
+if (loginForm) {
+    loginForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const email = this.querySelector('input[type="email"]').value;
+        const password = this.querySelector('input[type="password"]').value;
+        
+        try {
+            const response = await fetch('/api/auth/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ email, password })
+            });
+            
+            const data = await response.json();
+            
+            if (response.ok) {
+                localStorage.setItem('token', data.token);
+                localStorage.setItem('user', JSON.stringify(data.user));
+                
+                if (data.user.userType === 'rider') {
+                    showBookingForm();
+                } else {
+                    alert('Driver dashboard coming soon!');
+                }
+            } else {
+                alert('Login failed: ' + data.error);
+            }
+        } catch (error) {
+            alert('Login failed: ' + error.message);
+        }
+    });
+}
+            // Booking form
+            const bookingForm = document.querySelector('#bookingForm form');
+            if (bookingForm) {
+                bookingForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Searching for available drivers... You will be notified once a driver accepts your ride request.');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
